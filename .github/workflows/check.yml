@@ -1,7 +1,7 @@
 name: Check
 
 # Catches mistakes before `mise bootstrap` does: configs parse, every dotfile
-# applies, local.kdl is valid niri on top of Kansora's config, scripts lint.
+# applies, scripts lint.
 # See .github/check.sh.
 
 on:
@@ -18,16 +18,10 @@ jobs:
       - name: Install tools
         run: |
           dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-          dnf install -y --setopt=install_weak_deps=False git-core mise niri ShellCheck
+          dnf install -y --setopt=install_weak_deps=False git-core mise ShellCheck
 
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Checkout kdots
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ github.repository_owner }}/kdots
-          path: .kdots
-
       - name: Check
-        run: .github/check.sh .kdots
+        run: .github/check.sh

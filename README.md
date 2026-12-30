@@ -24,7 +24,7 @@ mise -E tailscale bootstrap   # Tailscale
 |---|---|
 | [`config.toml`](config.toml) | packages, flatpaks, repos, services, dotfiles; ends by syncing the login screen to my DMS settings |
 | `config.gaming.toml`, `config.tailscale.toml` | the extras above |
-| [`home/`](home) | bash, niri `local.kdl`, DMS layout, Zed |
+| [`home/`](home) | bash, Zed. niri and DMS use Kansora's defaults, plus automatic login |
 | [`system/`](system) | Brave and GitHub CLI repos, firewall rules for Syncthing and LocalSend, git identity prompt |
 
 This repo becomes mise's global config, so it overrides Kansora's defaults wherever
@@ -33,8 +33,8 @@ both set the same file.
 ## Checks
 
 [`.github/check.sh`](.github/check.sh) runs on every push. It checks that the configs
-parse, that every dotfile applies, that `local.kdl` is valid niri on top of Kansora's
-config, and that the scripts pass shellcheck. Run it locally with `.github/check.sh ../kdots`.
+parse, that every dotfile applies, and that the scripts pass shellcheck. Run it locally
+with `.github/check.sh`.
 
 ## Updating
 

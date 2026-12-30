@@ -2,15 +2,13 @@
 # Check this repo before it reaches `mise bootstrap`:
 #   config     every config parses without warnings (base + gaming + tailscale)
 #   dotfiles   every [dotfiles] source exists and applies cleanly to an empty $HOME
-#   niri       home/niri/local.kdl on top of Kansora's niri config passes `niri validate`
 #   lint       shellcheck on the scripts and .bashrc
 #
-#   .github/check.sh [kdots-checkout]
-# Without an kdots checkout, the niri check is skipped. Needs mise, niri, shellcheck.
+#   .github/check.sh
+# Needs mise and shellcheck.
 set -uo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-kdots="${1:-}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 failed=()
@@ -49,22 +47,6 @@ if in_sandbox "$h" mise dot apply --yes >"$work/apply.log" 2>&1 \
     echo "dotfiles: all entries applied"
 else
     cat "$work/apply.log"; in_sandbox "$h" mise dot status; failed+=("dotfiles")
-fi
-
-echo "== niri"
-if [[ -n "$kdots" ]]; then
-    n="$work/niri" && mkdir -p "$n/cfg"
-    cp -a "$kdots/dots/niri" "$n/share"
-    sed -i "s|/usr/share/kansora/dots/niri|$n/share|g" "$n/share/config.kdl"
-    cp "$n/share/config.kdl" "$n/cfg/config.kdl"
-    cp "$repo/home/niri/local.kdl" "$n/cfg/local.kdl"
-    if niri validate -c "$n/cfg/config.kdl" >"$work/niri.log" 2>&1; then
-        echo "niri: local.kdl is valid on top of Kansora's config"
-    else
-        grep -vE 'optional include not found' "$work/niri.log"; failed+=("niri")
-    fi
-else
-    echo "niri: skipped (no kdots checkout given)"
 fi
 
 echo "== lint"

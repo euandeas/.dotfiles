@@ -69,8 +69,8 @@ description = "Open firewalld for Syncthing and LocalSend"
 run = "bash ~/.dotfiles/system/scripts/firewall.sh"
 
 [bootstrap.hooks.final]
-description = "Copy my DMS theme, wallpaper and settings to the login screen"
-run = "DMS_PRIVESC=sudo dms-greeter sync -y"
+description = "Turn on automatic login and copy the DMS settings to the login screen"
+run = "bash ~/.dotfiles/system/scripts/login-screen.sh"
 
 [tasks.bootstrap]
 description = "Set git identity if missing"
@@ -86,10 +86,6 @@ run = "bash ~/.dotfiles/system/scripts/davinci.sh"
 [dotfiles]
 "~/.bashrc" = { source = "home/bashrc" }
 
-# Replaces Kansora's empty local.kdl. Kansora's managed config.kdl includes it last.
-"~/.config/niri/local.kdl" = { source = "home/niri/local.kdl" }
-
-# My full DMS layout. Replaces Kansora's seed; the Flexoki theme and wallpapers come from Kansora.
-"~/.config/dms/settings.json" = { source = "home/dms/settings.json" }
+# niri and DMS are Kansora's defaults, plus automatic login (system/scripts/login-screen.sh)
 "~/.config/zed/settings.json" = { source = "home/zed/settings.json" }
 

@@ -61,8 +61,8 @@ state = "running"
 enabled = true
 
 [bootstrap.hooks.pre-packages]
-description = "Add Flathub for per-user flatpaks"
-run = "flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
+description = "Add Flathub and install the flatpaks above, with progress and retries"
+run = "bash ~/.dotfiles/system/scripts/flatpaks.sh"
 
 [bootstrap.hooks.post-dotfiles]
 description = "Open firewalld for Syncthing and LocalSend"

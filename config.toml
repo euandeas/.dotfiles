@@ -30,12 +30,12 @@ dotfiles.root = "~/.dotfiles"
 "dnf:brave-browser" = "latest"     # system/repos/brave-browser.repo
 "dnf:gh" = "latest"                # system/repos/gh-cli.repo
 
-"flatpak-user:dev.vencord.Vesktop" = "latest"
-"flatpak-user:com.github.tchx84.Flatseal" = "latest"
-"flatpak-user:org.localsend.localsend_app" = "latest"
-"flatpak-user:md.obsidian.Obsidian" = "latest"
-"flatpak-user:org.libreoffice.LibreOffice" = "latest"
-"flatpak-user:com.spotify.Client" = "latest"
+"flatpak:dev.vencord.Vesktop" = "latest"
+"flatpak:com.github.tchx84.Flatseal" = "latest"
+"flatpak:org.localsend.localsend_app" = "latest"
+"flatpak:md.obsidian.Obsidian" = "latest"
+"flatpak:org.libreoffice.LibreOffice" = "latest"
+"flatpak:com.spotify.Client" = "latest"
 
 # ---------------------------------------------------------------------------
 # Repos and services. Kansora already sets up RPM Fusion, Terra, codecs, encrypted

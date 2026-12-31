@@ -36,8 +36,6 @@ dotfiles.root = "~/.dotfiles"
 "flatpak-user:md.obsidian.Obsidian" = "latest"
 "flatpak-user:org.libreoffice.LibreOffice" = "latest"
 "flatpak-user:com.spotify.Client" = "latest"
-"flatpak-user:org.gtk.Gtk3theme.adw-gtk3" = "latest"
-"flatpak-user:org.gtk.Gtk3theme.adw-gtk3-dark" = "latest"
 
 # ---------------------------------------------------------------------------
 # Repos and services. Kansora already sets up RPM Fusion, Terra, codecs, encrypted

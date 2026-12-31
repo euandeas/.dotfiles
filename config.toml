@@ -21,7 +21,6 @@ dotfiles.root = "~/.dotfiles"
 # ---------------------------------------------------------------------------
 [bootstrap.packages]
 "dnf:bat" = "latest"
-"dnf:btop" = "latest"
 "dnf:eza" = "latest"
 "dnf:fzf" = "latest"               # only a weak dep of just on Kansora; .bashrc needs it
 "dnf:syncthing" = "latest"
